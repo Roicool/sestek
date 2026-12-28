@@ -3,7 +3,7 @@ import { props } from "@webflow/data-types";
 import { OutboundCallDemo } from "./OutboundCallDemo";
 
 export default declareComponent(OutboundCallDemo, {
-  name: "Outbound Call Demo v1.14.2",
+  name: "Outbound Call Demo v1.14.3",
   description:
     "'Sizi arayalım' canlı demo — ikili kart: solda dev canlı orb'lu " +
     "vitrin kartı (telefon butonu sağdaki forma odaklar, altta caption + " +
@@ -14,6 +14,11 @@ export default declareComponent(OutboundCallDemo, {
     "+ kalıcı cooldown içerir. Font sayfadan miras alınır.",
   group: "Sestek",
   props: {
+    visible: props.Visibility({
+      name: "Visible",
+      defaultValue: true,
+      tooltip: "Kapalıyken bileşen sayfada hiç render edilmez",
+    }),
     theme: props.Variant({
       name: "Theme",
       options: ["Soft", "Deep"],
