@@ -33,6 +33,7 @@ type Theme = "Deep" | "Soft";
 type Stage = "idle" | "calling";
 
 export interface OutboundCallDemoProps {
+  visible?: boolean;
   theme?: Theme;
   heading?: string;
   description?: string;
@@ -487,7 +488,12 @@ const BoltIcon = () => (
 );
 const CHIP_ICONS = [PhoneIcon, WaveIcon, BoltIcon];
 
-export function OutboundCallDemo({
+export function OutboundCallDemo({ visible = true, ...rest }: OutboundCallDemoProps) {
+  if (visible === false) return null;
+  return <OutboundCallDemoView {...rest} />;
+}
+
+function OutboundCallDemoView({
   theme = "Soft",
   heading = "Let Us Call You",
   description = "Leave your number and Knovvu's voice agent will call you within seconds — hear it in a real conversation.",
